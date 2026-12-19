@@ -8,7 +8,7 @@ authors:
 created: 2026-12-19
 requires: []
 discussion: "https://github.com/spore-lang/spore-evolution/discussions/2"
-pr: null
+pr: "https://github.com/spore-lang/spore-evolution/pull/53"
 superseded_by: null
 ---
 
