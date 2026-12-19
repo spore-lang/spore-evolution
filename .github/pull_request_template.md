@@ -1,18 +1,27 @@
-## Proposal summary
+## 动机
 
-Describe the proposal change in 2-5 bullets.
+<!-- 本次提案或修订要解决什么语言/生态设计问题？为什么现在推进，并关联对应的公开 Discussion 或 Issue。 -->
 
-## Linked discussion
+## 解决方案
 
-Link the canonical public discussion thread here.
+<!-- 具体新增或修改了哪份 SEP/draft、索引或流程规范，以及对提案状态、设计边界或规范权威性的影响是什么？长期设计理由请沉淀在 SEP 正文中。 -->
 
-## Checklist
+<!-- pr-body:optional -->
+## SEP 检查清单
 
-- [x] I opened or linked a public Discussion or Issue for the pitch before submitting this draft SEP.
-- [x] I linked the canonical discussion thread.
-- [x] I used the correct SEP template for this proposal type.
-- [x] I updated front matter metadata and required sections.
+<!-- 仅新增 SEP 或 draft 时填写；非提案维护类 PR 可省略本节。 -->
 
-## Notes for reviewers
+- [ ] 提交本草稿 SEP 前，已发起或关联公开的 Discussion / Issue。
+- [ ] 已在正文中关联规范的讨论串。
+- [ ] 已按提案类型使用对应的 SEP 模板。
+- [ ] 已更新 front matter 元数据与必需章节。
 
-Add any context that helps reviewers focus on the important questions.
+<!-- pr-body:optional -->
+## 说明
+
+<!-- 属于勘误、修订还是替代关系，对 seps-index.json 或其他 SEP 的影响、关键取舍或 PR stack 依赖。若无相关内容，可省略本节。 -->
+
+<!-- pr-body:optional -->
+## 后续工作
+
+<!-- 描述明确不在本 PR 内、但建议继续推进的提案或实现跟进。若无后续工作，可省略。不要写当前 PR 的 Draft/CI/merge 状态。 -->
