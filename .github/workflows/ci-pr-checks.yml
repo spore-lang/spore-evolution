@@ -16,65 +16,31 @@ jobs:
   title:
     name: PR title
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check PR title
-        uses: zrr1999/zendev/actions/validate-title@v0.0.5
+        if: github.event.pull_request.user.login != 'renovate[bot]'
+        uses: zendev-lab/zendev/actions/validate-title@66d020624b6d3e318c3e5c26acab29458998b74d # v0.6.0
         with:
           text: ${{ github.event.pull_request.title }}
+          profile: zendev
 
   body:
     name: PR body
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Detect changed files
-        id: changes
-        run: |
-          BASE=${{ github.event.pull_request.base.sha }}
-          HEAD=${{ github.event.pull_request.head.sha }}
-          CHANGED=$(git diff --name-only "$BASE" "$HEAD" 2>/dev/null || git diff --name-only HEAD~1 HEAD)
-          if echo "$CHANGED" | grep -qE '^(seps|drafts)/'; then
-            echo "is_sep=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "is_sep=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Validate PR body checklist (SEP PRs only)
-        if: steps.changes.outputs.is_sep == 'true'
-        env:
-          GITHUB_EVENT_PATH: ${{ github.event_path }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-          import sys
-          from pathlib import Path
-
-          REQUIRED_CHECKBOXES = [
-              "- [x] I opened or linked a public Discussion or Issue for the pitch before submitting this draft SEP.",
-              "- [x] I linked the canonical discussion thread.",
-              "- [x] I used the correct SEP template for this proposal type.",
-              "- [x] I updated front matter metadata and required sections.",
-          ]
-
-          payload = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-          body = (payload.get("pull_request") or {}).get("body") or ""
-          missing = [item for item in REQUIRED_CHECKBOXES if item not in body]
-
-          if missing:
-              print("Pull request body is missing required checked items:\n", file=sys.stderr)
-              for item in missing:
-                  print(f"- {item}", file=sys.stderr)
-              raise SystemExit(1)
-
-          print("Pull request body checklist looks good.")
-          PY
-
-      - name: PR body OK (non-SEP PR)
-        if: steps.changes.outputs.is_sep == 'false'
-        run: echo "Non-SEP PR — body checklist not required."
+      - name: Check PR body
+        if: github.event.pull_request.user.login != 'renovate[bot]'
+        uses: zendev-lab/zendev/actions/validate-body@66d020624b6d3e318c3e5c26acab29458998b74d # v0.6.0
+        with:
+          body: ${{ github.event.pull_request.body }}
+          template: .github/pull_request_template.md
