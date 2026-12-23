@@ -20,8 +20,8 @@ hooks = [
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
 rev = "v1.9.0"
 hooks = [
-  { id = "tombi-format" },
-  { id = "tombi-lint" },
+  { id = "tombi-format", exclude = "^mise\\.lock$" },
+  { id = "tombi-lint", exclude = "^mise\\.lock$" },
 ]
 
 [[repos]]
@@ -46,20 +46,6 @@ hooks = [
 ]
 
 [[repos]]
-repo = "https://github.com/vale-cli/vale"
-rev = "v3.25.1"
-hooks = [
-  { id = "vale", args = ["--minAlertLevel=error", "--glob=*.md", "."], exclude = "^\\.github/styles/" },
-]
-
-[[repos]]
-repo = "https://github.com/lycheeverse/lychee"
-rev = "lychee-v0.24.2"
-hooks = [
-  { id = "lychee", args = ["--no-progress", "./**/*.md"], exclude = "^\\.github/styles/" },
-]
-
-[[repos]]
 repo = "https://github.com/zendev-lab/zendev"
 rev = "66d020624b6d3e318c3e5c26acab29458998b74d"  # frozen: v0.6.0
 hooks = [
@@ -69,8 +55,10 @@ hooks = [
 [[repos]]
 repo = "local"
 hooks = [
-  { id = "terminology-consistency", name = "terminology-consistency", entry = "uv run scripts/check_terminology_consistency.py", language = "system", files = "^(GLOSSARY\\.md|seps/SEP-000[3468]-.*\\.md)$", pass_filenames = false },
-  { id = "contract-schemas", name = "contract-schemas", entry = "uv run scripts/check_contract_schemas.py", language = "system", files = "^schemas/contracts/.*\\.json$|^scripts/check_contract_schemas\\.py$", pass_filenames = false },
-  { id = "sep-index", name = "sep-index", entry = "uv run scripts/check_sep_index.py", language = "system", files = "^(drafts|seps)/.*\\.md$|^seps-index\\.json$", pass_filenames = false },
-  { id = "sep-documents", name = "sep-documents", entry = "uv run scripts/validate_sep_documents.py", language = "system", files = "^(drafts|seps)/.*\\.md$", pass_filenames = true },
+  { id = "vale", name = "vale", entry = "mise exec -- vale --minAlertLevel=error --glob=*.md .", language = "system", files = "\\.md$", exclude = "^\\.github/styles/", pass_filenames = false, require_serial = true },
+  { id = "lychee", name = "lychee", entry = "mise exec -- lychee --no-progress", language = "system", files = "\\.md$", exclude = "^\\.github/styles/", require_serial = true },
+  { id = "terminology-consistency", name = "terminology-consistency", entry = "mise exec -- uv run scripts/check_terminology_consistency.py", language = "system", files = "^(GLOSSARY\\.md|seps/SEP-000[3468]-.*\\.md)$", pass_filenames = false },
+  { id = "contract-schemas", name = "contract-schemas", entry = "mise exec -- uv run scripts/check_contract_schemas.py", language = "system", files = "^schemas/contracts/.*\\.json$|^scripts/check_contract_schemas\\.py$", pass_filenames = false },
+  { id = "sep-index", name = "sep-index", entry = "mise exec -- uv run scripts/check_sep_index.py", language = "system", files = "^(drafts|seps)/.*\\.md$|^seps-index\\.json$", pass_filenames = false },
+  { id = "sep-documents", name = "sep-documents", entry = "mise exec -- uv run scripts/validate_sep_documents.py", language = "system", files = "^(drafts|seps)/.*\\.md$", pass_filenames = true },
 ]
