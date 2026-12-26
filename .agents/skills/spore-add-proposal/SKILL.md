@@ -11,10 +11,9 @@ not its acceptance, implementation, or public discussion posts.
 
 ## Establish the local process
 
-Read [SEP-0000](../../../seps/SEP-0000-process.md), the
-[authoring entry](../../../README.md#authoring), related SEPs, and the
-[glossary](../../../GLOSSARY.md). Use current implementation sources and tests
-to check claims about working behavior. Accepted design and implementation
+Read SEP-0000, the repository root `README.md` authoring entry, related SEPs,
+and the repository glossary. Use current implementation sources and tests to
+check claims about working behavior. Accepted design and implementation
 maturity are different facts.
 
 Apply SEP-0000's distinction between an exploratory pitch and a substantial
@@ -40,11 +39,10 @@ unresolved and does not authorize dependent implementation.
 ## Preserve SEP conventions
 
 Choose the existing Standards Track, Process, or Informational template from the
-authoring entry. Check the [schema](../../../schemas/sep-frontmatter.schema.json)
-and [document validator](../../../scripts/validate_sep_documents.py) before
-filling metadata. New unnumbered drafts belong in drafts with `sep: null` and
-`status: Draft`; maintainers assign permanent numbers. Preserve existing
-numbered records when revising them.
+authoring entry. Check the frontmatter schema and document validator referenced
+by the authoring entry before filling metadata. New unnumbered drafts belong in
+the drafts area with `sep: null` and `status: Draft`; maintainers assign
+permanent numbers. Preserve existing numbered records when revising them.
 
 Use actual author identities, dates, and discussion/PR links. All SEP types need
 the canonical public discussion required by SEP-0000. Search existing linked
@@ -74,10 +72,11 @@ rules for changed decisions rather than silently rewriting accepted meaning.
 
 ## Validate and deliver
 
-Run the authoring entry's document, index, and terminology checks. Regenerate the
-index only when proposal metadata requires it, inspect the complete diff, and
-rerun the checks. Use this repository's scripts rather than assuming it uses the
-current Zendev proposal checker.
+Run the document, index, terminology, and repository checks listed in the
+authoring entry and `mise.toml`. Regenerate the index only when proposal
+metadata requires it, inspect the complete diff, and rerun the checks. Use this
+repository's scripts rather than assuming it uses the current Zendev proposal
+checker.
 
 Report the chosen route, document or findings, sources of key decisions, checks
 actually run, and remaining discussion or evidence gaps. Keep schema validity,
