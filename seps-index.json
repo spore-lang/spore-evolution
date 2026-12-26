@@ -189,6 +189,21 @@
       "superseded_by": null
     },
     {
+      "path": "drafts/record-refinement.md",
+      "sep": null,
+      "title": "Draft SEP: Record Refinement and Field Projection",
+      "status": "Draft",
+      "type": "Standards Track",
+      "authors": [
+        "Zhan Rongrui"
+      ],
+      "created": "2026-12-19",
+      "requires": [],
+      "discussion": "https://github.com/spore-lang/spore-evolution/discussions/2",
+      "pr": "https://github.com/spore-lang/spore-evolution/pull/53",
+      "superseded_by": null
+    },
+    {
       "path": "drafts/script-mode.md",
       "sep": null,
       "title": "Draft SEP: Script Mode & Inline Script Metadata",
