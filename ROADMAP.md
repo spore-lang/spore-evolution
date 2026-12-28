@@ -1,110 +1,119 @@
-# Spore roadmap
+# Spore roadmap to 1.0
 
-Spore lets you write a program and its proof in the same language. You can
-already check a teammate's or an agent's edit against a fixed proof and build
-a native application. The next step is to make the matching tools available
-directly from the public registry.
+By 1.0, a team should be able to maintain a program, its specification and its
+proofs in Spore across toolchain upgrades. The Spore compiler itself should be
+one of those programs.
 
 ## Milestones
 
-As of 2026-12-29, M1 and M2 are available in the research preview. M3–M5
-can proceed in parallel. M6 and M7 are proposals for discussion.
+| Stage | Goal | What demonstrates it |
+| --- | --- | --- |
+| [Now](#research-preview) | Research preview | Write a program and its proof in one language and run it natively. |
+| [0.1](#01-language-foundations) | Language foundations | The specification and implementation agree on a defined core for programs and proofs. |
+| [0.2](#02-independent-projects) | Independent projects | A team can ship a library and another team can build an application on its published guarantees. |
+| [0.3](#03-self-hosting) | Self-hosting | The compiler written in Spore can rebuild itself without the original compiler. |
+| [1.0 beta and RC](#10-beta-and-rc) | Stability testing | Projects migrated to the beta build unchanged with the release candidate. |
+| [1.0](#10-stable-release) | Stable release | Users know which programs, proofs and tools will keep working across compatible releases. |
 
-| Milestone | Status | Depends on | Completion check |
-| --- | --- | --- | --- |
-| [M1 · Check a fill against a law](#m1-check-a-fill-against-a-law) | Released | — | Reject a body that returns the right type but breaks the proof. |
-| [M2 · Build a native application](#m2-build-a-native-application) | Released | — | Restore a locked project once, then test and build offline. |
-| [M3 · Install compatible tools](#m3-install-compatible-tools) | In progress | M2 | Install from the public index and run the tools offline. |
-| [M4 · Support floats and byte buffers](#m4-support-floats-and-byte-buffers) | In progress | — | Pass the new cases in the interpreter and in native code. |
-| [M5 · Export functions to WebAssembly](#m5-export-functions-to-webassembly) | In progress | — | Match scalar and batched results, including per-call failures. |
-| [M6 · Review related holes together](#m6-review-related-holes-together) | Proposed | M1 | Accept two fills together only when the original laws still hold. |
-| [M7 · Upgrade a project across releases](#m7-upgrade-a-project-across-releases) | Proposed | M1, M3 | Recheck a published project, its proof and its HoleReport client across releases. |
+The stages after the preview are proposed targets. The numbers refer to
+Spore toolchain releases. The [language specification](https://github.com/spore-lang/spore-spec)
+has its own version history. Work can overlap, but self-hosting comes before
+the 1.0 freeze so that writing the compiler can still influence the language.
 
-## Available in the research preview
+## Research preview
 
-These examples use [Spore v0.0.1-alpha.4](https://github.com/spore-lang/spore/releases/tag/v0.0.1-alpha.4)
-and the sources at that tag.
+[Spore 0.0.1-alpha.4](https://github.com/spore-lang/spore/releases/tag/v0.0.1-alpha.4)
+can [check a proposed implementation against an existing proof](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/docs/hole-report.md)
+and [build a native application](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/README.md#create-a-unix-project).
+The language and standard library are experimental. The first
+[interpreter written in Spore](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/bootstrap/README.md)
+evaluates a subset of already checked Core. Rust still parses the source,
+checks the proofs and compiles that interpreter.
 
-### M1. Check a fill against a law
+## 0.1 Language foundations
 
-In a copy of [grow.sp](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/examples/grow.sp),
-replace just the body of `grow` with `@{}`. Keep the proof of `grow(n) ~= n + 1`.
-Use the hole ID from `spore check --json grow.sp` to preview a replacement.
-[`spore check-fill`](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/docs/hole-report.md)
-rejects `n + 2` and previews a single edit for `n + 1`. After applying the
-valid edit, the program prints `42`. An outstanding hole still prevents execution.
+Make the boundary between proofs and execution predictable. The
+[rule catalog](https://github.com/spore-lang/spore-spec/blob/v0.1/spec/rules.toml)
+already describes which computations may appear in types, how equality
+works, what proofs can unfold across modules and when evidence can be erased.
+For rules marked `documented`, an implementation may still report `unknown`.
 
-### M2. Build a native application
+**Ready when** the specification identifies the supported core and provides
+conformance cases for each of its rules. Cover valid programs, invalid proofs
+and observable behavior such as the order of cancellation and cleanup. Run the
+[conformance suite](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/tools/conformance/README.md)
+through the reference interpreter and native compiler with no failed or
+uncovered claims. For guarantees that go beyond individual cases, identify
+what the [Agda models](https://github.com/spore-lang/spore-spec/tree/v0.1/proofs)
+prove and which assumptions the compiler and host still have to satisfy.
 
-On Unix, `spore new hello-app` includes a lock for `basic-cli@0.0.1-alpha.3`.
-Run `spore fetch --locked hello-app` once with network access. Then
-[`check`, `test`, `run` and `build`](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/README.md#create-a-unix-project)
-work from local sources. The built executable prints `Hello, Spore!`.
-The lock already identifies the source commit, so this works before M3.
+## 0.2 Independent projects
 
-## In progress
+Make Spore practical for independently maintained libraries and applications.
+For example, the [UTF-8 decoder](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/examples/formats/text/src/utf8.sp)
+proves that splitting the input across two reads preserves the decoder state.
+An application should be able to reuse that law without depending on the
+decoder's implementation.
 
-### M3. Install compatible tools
+**Ready when** a team can publish a library with its laws and a second team
+can use the released toolchain to restore dependencies, check proofs, test
+and ship an application from a clean machine. Have a person or coding agent
+replace the library's private implementation using the editor and command
+line. The original laws must still hold and the downstream application and
+proofs must build unchanged.
 
-The [registry index](https://github.com/spore-lang/spore-registry/tree/3beb4482730d0a96a9c7e84728c8b2ec6b6d8f43)
-lists `basic-cli` through `0.0.1-alpha.2`. All three tools in the index are
-at `0.0.1-alpha.1` and use the old syntax.
+## 0.3 Self-hosting
 
-1. Make [`basic-cli@0.0.1-alpha.3`](https://github.com/spore-lang/spore-registry/pull/15) resolvable while preserving older locks.
-2. Index [`semver`, `sprout` and `utf8check` at `0.0.1-alpha.2`](https://github.com/spore-lang/spore-registry/pull/19) with locks that select that platform.
-3. Start with an empty package store. Install each tool by name and run it offline. For example, after `spore install semver`, running `spx semver compare 1.0.0 2.0.0` should print `less`.
+Use Spore to implement its own compiler, from parsing and elaboration
+through type and proof checking to lowering for code generation. The
+backend, linker and runtime may remain external if their roles are documented.
 
-### M4. Support floats and byte buffers
+**Ready when** the following build works from clean inputs on a supported host.
 
-The [compiler's conformance suite](https://github.com/spore-lang/spore/blob/770ad8a39d4bfdc0a42dc09cff76a6f589e764fc/.github/workflows/ci-conformance.yml)
-pins `spore-spec` at `v0.1`. The following cases landed after that tag.
-Both compiler changes are in draft pull requests.
+1. Use the Rust implementation of Spore as the seed to build the first
+   compiler written in Spore.
+2. Remove the seed. Have the new compiler compile its own source, then use
+   the resulting compiler to repeat the build. Start each build without
+   cached compilation results.
+3. Run both self-built compilers against the same conformance suite and
+   the projects from 0.2. Both must pass and agree on accepted programs,
+   rejected proofs and runtime results.
 
-- [`F32` and `F64`](https://github.com/spore-lang/spore/pull/271) require explicit conversions between widths and must preserve the specified [rounding bounds](https://github.com/spore-lang/spore-spec/blob/526dff507cf644c221b722dc7601215935df8ffa/spec/conformance/cases/dynamic/ok/float-narrow.sp).
-- [`ByteBuffer`](https://github.com/spore-lang/spore/pull/272) must leave the buffer unchanged after a failed write and preserve [earlier snapshots](https://github.com/spore-lang/spore-spec/blob/526dff507cf644c221b722dc7601215935df8ffa/spec/conformance/cases/dynamic/ok/byte-buffer-snapshot.sp) after a successful one.
+Keep the Rust implementation available for independent comparisons. A compiler
+can reproduce its own mistakes when it rebuilds itself.
 
-Finish by pinning a specification tag that includes both sets of cases and
-running the Rust interpreter and native observers against it. Both runs
-must report zero failed or uncovered claims.
+## 1.0 beta and RC
 
-### M5. Export functions to WebAssembly
+Freeze the proposed public language, standard library, package formats,
+platform contracts and interfaces used by editors and agents. Mark any
+remaining experiments explicitly. Use the beta to migrate the compiler,
+libraries and applications and publish guidance for each breaking change.
 
-Two draft pull requests cover this work. Start with [scalar exports](https://github.com/spore-lang/spore/pull/275)
-for pure first-order functions with integer inputs. Run the generated module
-in a WebAssembly engine and compare values and arithmetic failures with the
-[native scalar interface](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/examples/applications.md#export-a-scalar-function-to-c).
-Then check [batched calls](https://github.com/spore-lang/spore/pull/281)
-against individual calls. An overflow in one row must leave the other rows'
-results intact.
+**Ready when** a release candidate can rebuild itself and those migrated
+projects without source or proof edits on every supported platform. Compare
+diagnostics, runtime behavior, build times and memory use with the beta.
+Resolve compatibility failures and publish known limits before release.
 
-## Proposed next steps
+## 1.0 Stable release
 
-### M6. Review related holes together
+Make a public compatibility commitment. Across compatible toolchain updates,
+valid programs using stable interfaces keep their meaning, their proofs still
+check and their locked dependencies remain usable. Publish the support policy
+for each platform and explain how users can migrate if a checker bug once
+allowed an invalid proof.
 
-Today a second outstanding hole prevents a successful fill. A first test for
-[multiple holes](seps/SEP-0005-hole-system.md) would give `encode` and `decode`
-one hole each and fix the law `decode(encode(x)) ~= x` before either is filled.
+**Ready when** users can install the self-hosted compiler and independently
+reproduce its published conformance results against the matching specification.
+Keep the 1.0 compiler, libraries and applications as a compatibility suite
+for future releases.
 
-Preview just the two replacements against one source snapshot. Recheck the
-original proof with both bodies in place. If the snapshot is stale or the
-proof fails, leave both functions unchanged.
-
-### M7. Upgrade a project across releases
-
-Choose a small public subset of the language, standard library and HoleReport
-protocol. Publish its compatibility rules and a sample project with a locked
-dependency and a proof. Check it with two consecutive compatible releases.
-Both should build the project and accept the original proof. Introduce the
-same hole in a copy of the project and verify that one unchanged client can
-read reports from both versions. Document a migration for breaking changes.
-
-## Parallel research
-
-- **Nested cancellation.** The [cancellation example](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/examples/cancellation.sp) produces `(19, 197)` on both backends. Only the second race needs cleanup. The open question is whether the executor follows the [model](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/docs/verification.md#cancellation-and-cleanup) for arbitrary nesting, including replies that arrive during cleanup.
-- **Self-hosting.** The [interpreter written in Spore](https://github.com/spore-lang/spore/blob/v0.0.1-alpha.4/bootstrap/README.md) evaluates a subset of checked Core. Rust still parses and checks the source. Measure progress by comparing each newly supported case across this interpreter, the Rust interpreter and native code. Count unsupported cases separately.
+The [specification's version policy](https://github.com/spore-lang/spore-spec/blob/v0.1/README.md#规范版本)
+applies separately. From `v1`, specification minor releases are limited to
+compatible correctness fixes. New features and incompatible changes require
+a new specification major version.
 
 ## Design history
 
 The [earlier roadmap by subsystem](https://github.com/spore-lang/spore-evolution/blob/d06c356942219bc869e4f65d0ab2954ad8f3cc4c/ROADMAP.md)
-preserves the original design targets. See the [SEP index](README.md#sep-status)
-for the status of each proposal. Milestones here do not change SEP status.
+preserves the original design targets. The [SEP index](README.md#sep-status)
+tracks proposal decisions separately.
