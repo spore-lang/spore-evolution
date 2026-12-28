@@ -12,18 +12,19 @@ The SEPs in this repository are design records. They are not, by themselves, the
 current implementation truth, a compatibility guarantee, or a public release
 contract for Spore.
 
-For current release behavior, installation guidance, supported syntax, and
-implementation status, start with the implementation repository:
-`spore/README.md` and `spore/docs/DESIGN.md`.
+The [Spore roadmap](ROADMAP.md) lists milestones, dependencies and completion
+checks. For installation and examples, see the [compiler repository](https://github.com/spore-lang/spore).
+The [language specification](https://github.com/spore-lang/spore-spec) defines
+the rules and conformance cases.
 
 This repository is authoritative for proposal history and accepted design
 direction. During the bootstrap phase, Draft SEPs may still include target
 behavior, future protocol shapes, or examples that are ahead of the compiler.
 
-**Current surface typing baseline:** default unsuffixed literals are **`I64`**
-for integers and **`F64`** for floats; UTF-8 text is **`Str`**; there is no
-`Char` type. SEP-0002 owns the full type-system rules and metavariables for
-other fixed widths.
+For example, the [SEP-0002 draft](seps/SEP-0002-type-system.md) proposes
+`I64` and `F64` as the defaults for unsuffixed literals and `Str` for UTF-8
+text, with no separate `Char` type. The [research preview](ROADMAP.md#available-in-the-research-preview)
+uses `Int` for unsuffixed integers.
 
 ## SEP status
 
