@@ -1,8 +1,9 @@
 # spore-evolution
 
 This repository records Spore Enhancement Proposals (SEPs) and the decisions
-made about them. The [Spore roadmap](ROADMAP.md) describes the milestones
-from the research preview through self-hosting to a stable release.
+made about them. The [Spore roadmap](ROADMAP.md) lays out goals for the
+proof kernel, developer tools and self-hosting, with projects ranging from
+a linear algebra textbook to a CAD workbench.
 
 - Read the [design vision](VISION.md) for the project's original goals.
 - Consult the [language specification](https://github.com/spore-lang/spore-spec) for language rules and conformance cases.

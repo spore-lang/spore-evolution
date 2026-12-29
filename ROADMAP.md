@@ -1,107 +1,129 @@
 # Spore roadmap
 
-By Spore 1.0, teams should be able to maintain a program, its specification
-and its proofs across toolchain upgrades. The Spore compiler itself should
-be one of those programs.
+The [research preview](https://github.com/spore-lang/spore) can check a
+proof and compile a native program. On the way to Spore 1.0, we want to
+write a mathematics textbook, ship a CAD workbench and build the Spore
+compiler itself in Spore.
 
-## Where Spore is today
+The proposed milestones start with a proof kernel and a toolchain for
+working across packages. Type theory and runtime work can proceed in
+parallel. The textbook, build tools and compiler test where Spore can
+take over work from Lean, Python and Rust, respectively.
 
-The [research preview](https://github.com/spore-lang/spore)
-can [check a proposed implementation against an existing proof](https://github.com/spore-lang/spore/blob/main/docs/hole-report.md)
-and [build a native application](https://github.com/spore-lang/spore/blob/main/README.md#create-a-unix-project).
-The language and standard library are experimental. The first
-[interpreter written in Spore](https://github.com/spore-lang/spore/blob/main/bootstrap/README.md)
-evaluates a subset of already checked Core. Rust still parses the source,
-checks the proofs and compiles that interpreter.
-
-## Milestones
-
-Work on these milestones can overlap. Completing self-hosting before the
-public interfaces freeze lets the experience of writing the compiler shape
-the language and standard library.
-
-| Milestone | What demonstrates it |
+| Where Spore is today | Milestone |
 | --- | --- |
-| [Language foundations](#language-foundations) | The specification and implementation agree on a defined core for programs and proofs. |
-| [Independent projects](#independent-projects) | One team can publish a library and another can build an application on its guarantees. |
-| [Self-hosting](#self-hosting) | The compiler written in Spore can rebuild itself without the original compiler. |
-| [Upgrade testing](#upgrade-testing) | The compiler and independent projects can move to a new toolchain without changing source or proofs. |
-| [Stable release](#stable-release) | Users know which programs, proofs and tools will keep working across compatible releases. |
+| [Consistency of a pure core model](https://github.com/spore-lang/spore-spec/blob/main/proofs/Consistency.agda) | [A verified kernel](#a-verified-proof-kernel) checks proofs independently of the compiler. |
+| [One hole reported at a time](https://github.com/spore-lang/spore/blob/main/docs/hole-report.md) | [A workspace toolchain](#a-workspace-toolchain-for-programs-and-proofs) tracks proof obligations across packages. |
+| [Models of paths and Glue](https://github.com/spore-lang/spore-spec/blob/main/spec/glue.md) | [Computational univalence](#computational-univalence) lets programs compute with equivalences between types. |
+| [Tests of nested task cancellation](https://github.com/spore-lang/spore/blob/main/docs/verification.md#cancellation-and-cleanup) | [Verified cancellation](#cancellation-safe-concurrency) guarantees cleanup for every allowed task schedule. |
+| [Finite sums and integer matrices](https://github.com/spore-lang/mathlib) | [A linear algebra textbook](#a-linear-algebra-textbook) pairs a theory of matrix rank with a verified algorithm. |
+| [Parallel command execution](https://github.com/spore-lang/spore/blob/main/examples/applications.md#sprout) | [Build tools written in Spore](#build-automation-in-spore) replace Python in native packaging jobs. |
+| [Native CLI applications](https://github.com/spore-lang/spore/blob/main/examples/applications.md) | [A CAD workbench](#a-native-and-browser-cad-workbench) runs the same geometry engine natively and in the browser. |
+| [A Spore interpreter for checked Core](https://github.com/spore-lang/spore/blob/main/bootstrap/README.md) | [A self-hosting compiler](#compiler-self-hosting) rebuilds itself without the original Rust implementation. |
 
-## Language foundations
+## A verified proof kernel
 
-Make the boundary between proofs and execution predictable. The
-[rule catalog](https://github.com/spore-lang/spore-spec/blob/main/spec/rules.toml)
-already describes which computations may appear in types, how equality
-works, what proofs can unfold across modules and when evidence can be erased.
-For rules marked `documented`, an implementation may still report `unknown`.
+Export fully elaborated terms with their types, universe levels and
+dependencies. A standalone kernel must recheck a library without running
+the elaborator, list the assumptions behind each theorem and reject
+a forged proof.
 
-**Ready when** the specification identifies the supported core and provides
-conformance cases for each of its rules. Cover valid programs, invalid proofs
-and observable behavior such as the order of cancellation and cleanup. Run the
-[conformance suite](https://github.com/spore-lang/spore/blob/main/tools/conformance/README.md)
-through the reference interpreter and native compiler with no failed or
-uncovered claims. For guarantees that go beyond individual cases, identify
-what the [Agda models](https://github.com/spore-lang/spore-spec/tree/main/proofs)
-prove and which assumptions the compiler and host still have to satisfy.
+Prove that every term the kernel accepts has a typing derivation in the
+formal model. For the pure core with universes, dependent functions and
+pairs, inductive families and `Id`, machine-check type preservation,
+normalization and canonicity. Prove that the kernel's algorithm for
+definitional equality terminates and is sound and complete on well-typed
+terms. In an empty context without axioms, every Boolean must reduce to
+`true` or `false` and the empty type must have no inhabitants.
 
-## Independent projects
+## A workspace toolchain for programs and proofs
 
-Make Spore practical for independently maintained libraries and applications.
-For example, the [UTF-8 decoder](https://github.com/spore-lang/spore/blob/main/examples/formats/text/src/utf8.sp)
-proves that splitting the input across two reads preserves the decoder state.
-An application should be able to reuse that law without depending on the
-decoder's implementation.
+Use the same incremental checker in the CLI, the language server behind
+[Hypha](https://github.com/spore-lang/hypha) and the tools for coding agents.
+Show the same open goals, local hypotheses and dependencies. Let developers
+fill one goal while others remain open. When a library author changes a
+lemma, identify the downstream proofs that need repair.
 
-**Ready when** a team can publish a library with its laws and a second team
-can use the released toolchain to restore dependencies, check proofs, test
-and ship an application from a clean machine. Have a person or coding agent
-replace the library's private implementation using the editor and command
-line. The original laws must still hold and the downstream application and
-proofs must build unchanged.
+Use the textbook and Spore Mathlib to exercise the full workflow. Navigate
+from a broken exercise to the changed lemma, repair the proof and compare
+the incremental result with a clean check. Format and test the code,
+generate linked API docs, publish the library and rebuild the book from
+locked dependencies. An unresolved goal in the library must block publication.
 
-## Self-hosting
+## Computational univalence
 
-Use Spore to implement its own compiler, from parsing and elaboration
-through type and proof checking to lowering for code generation. The
-backend, linker and runtime may remain external if their roles are documented.
+For a universe of Kan types, turn an equivalence into a path in Spore
+source. Prove that Glue and composition preserve typing and commute with
+substitution. Prove that the two conversions between paths and equivalences
+are inverse up to paths, and that transport along the resulting path agrees
+with the original equivalence.
 
-**Ready when** the following build works from clean inputs on a supported host.
+The simplest executable test has the same type at both ends. Transport
+`true` along the path induced by Boolean negation and get `false`. Going
+through `Path.to_id` and `Id.transport` must give the same answer, even
+after proof erasure in native code.
 
-1. Use the Rust implementation of Spore as the seed to build the first
-   compiler written in Spore.
-2. Remove the seed. Have the new compiler compile its own source, then use
-   the resulting compiler to repeat the build. Start each build without
-   cached compilation results.
-3. Run both self-built compilers against the same conformance suite and
-   the [independent projects](#independent-projects). Both must pass and
-   agree on accepted programs, rejected proofs and runtime results.
+## Cancellation-safe concurrency
 
-Keep the Rust implementation available for independent comparisons. A compiler
-can reproduce its own mistakes when it rebuilds itself.
+Prove that the executor follows the
+[Agda cancellation model](https://github.com/spore-lang/spore-spec/blob/main/proofs/Task/Cancellation.agda)
+for arbitrary nesting of `Task.race` and `Task.all`. The host must report
+acquisitions accurately and complete cleanup requests.
 
-## Upgrade testing
+If a timeout wins just as another task opens a file, the executor must
+release the losing task's handle exactly once before the parent resumes.
+The guarantee must hold even when more replies arrive during cleanup.
+Replay those schedules against the interpreter and native runtime.
 
-Freeze the proposed public language, standard library, package formats,
-platform contracts and interfaces used by editors and agents. Mark any
-remaining experiments explicitly. Migrate the compiler, libraries and
-applications to this baseline and publish guidance for each breaking change.
+## A linear algebra textbook
 
-**Ready when** the next toolchain can rebuild itself and those migrated
-projects without source or proof edits on every supported platform. Compare
-diagnostics, runtime behavior, build times and memory use with the baseline.
-Resolve compatibility failures and publish known limits before release.
+Publish a textbook that develops finite-dimensional linear algebra over
+a field through the rank–nullity theorem. Prove
+`rank(AB) ≤ min(rank(A), rank(B))` for compatible matrices. Implement
+Gaussian elimination over the rationals and prove that it computes the
+rank defined in the book.
 
-## Stable release
+To test whether Spore can replace Lean for this course, compare the theorem
+statements and assumptions with a Lean formalization. Readers must be able
+to check every proof with Spore alone, run the verified algorithm on their
+own matrices and follow each theorem to its source. A broken proof must
+stop the book build.
 
-Make a public compatibility commitment. Across compatible toolchain updates,
-valid programs using stable interfaces keep their meaning, their proofs still
-check and their locked dependencies remain usable. Publish the support policy
-for each platform and explain how users can migrate if a checker bug once
-allowed an invalid proof.
+## Build automation in Spore
 
-**Ready when** users can install the self-hosted compiler and independently
-reproduce its published conformance results against the matching
-[language specification](https://github.com/spore-lang/spore-spec).
-Keep the compiler, libraries and applications as a compatibility suite for
-future releases.
+Replace the native packaging and installation checks in
+[release.py](https://github.com/spore-lang/spore/blob/main/scripts/release.py)
+and [smoke.py](https://github.com/spore-lang/spore/blob/main/scripts/smoke.py).
+Provide the standard library APIs to assemble an archive, unpack it in a
+temporary directory, run the tools under a timeout and clean up on failure.
+
+Compare archive contents, exit codes and diagnostics with Python on valid
+builds, damaged archives and timed-out processes. Switch the native packaging
+and smoke checks on Linux and macOS to Spore without a Python fallback.
+
+## A native and browser CAD workbench
+
+Ship a parametric CAD application with one geometry engine written in Spore.
+Compile it to a native CLI and to WebAssembly for an offline browser editor.
+Both must compute the geometry locally from the same design file.
+
+Move a bolt hole in a mounting plate. Both targets must agree on the
+cross-section, volume and exported mesh within the design's tolerance.
+Violate the minimum distance to the edge and both must reject the part
+before export. Publish the editable designs, an independent mesh checker
+and measurements of runtime and peak memory on both targets.
+
+## Compiler self-hosting
+
+Implement parsing, elaboration, type and proof checking, and lowering in
+Spore. Document any external code generator, linker and runtime.
+
+1. Use the Rust implementation of Spore to build the compiler written in Spore.
+2. Remove the Rust seed. Compile the same source twice, each time with the
+   previous build and an empty compilation cache.
+3. Require both self-built compilers to pass the
+   [conformance suite](https://github.com/spore-lang/spore/blob/main/tools/conformance/README.md).
+   Compare accepted programs, rejected proofs and runtime results with the
+   independent Rust implementation.
+4. Use the self-built compiler by default for Spore development, including
+   checking the textbook and building the native tools and CAD workbench.
