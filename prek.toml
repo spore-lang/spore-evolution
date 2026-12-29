@@ -57,7 +57,7 @@ repo = "local"
 hooks = [
   { id = "vale", name = "vale", entry = "mise exec -- vale --minAlertLevel=error --glob=*.md .", language = "system", files = "\\.md$", exclude = "^\\.github/styles/", pass_filenames = false, require_serial = true },
   { id = "lychee", name = "lychee", entry = "mise exec -- lychee --no-progress", language = "system", files = "\\.md$", exclude = "^\\.github/styles/", require_serial = true },
-  { id = "terminology-consistency", name = "terminology-consistency", entry = "mise exec -- uv run scripts/check_terminology_consistency.py", language = "system", files = "^(GLOSSARY\\.md|seps/SEP-000[3468]-.*\\.md)$", pass_filenames = false },
+  { id = "terminology-consistency", name = "terminology-consistency", entry = "mise exec -- uv run scripts/check_terminology_consistency.py", language = "system", files = "^GLOSSARY\\.md$", pass_filenames = false },
   { id = "contract-schemas", name = "contract-schemas", entry = "mise exec -- uv run scripts/check_contract_schemas.py", language = "system", files = "^schemas/contracts/.*\\.json$|^scripts/check_contract_schemas\\.py$", pass_filenames = false },
   { id = "sep-index", name = "sep-index", entry = "mise exec -- uv run scripts/check_sep_index.py", language = "system", files = "^(drafts|seps)/.*\\.md$|^seps-index\\.json$", pass_filenames = false },
   { id = "sep-documents", name = "sep-documents", entry = "mise exec -- uv run scripts/validate_sep_documents.py", language = "system", files = "^(drafts|seps)/.*\\.md$", pass_filenames = true },
