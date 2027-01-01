@@ -290,7 +290,7 @@ Documents should generally live at:
 ```text
 seps/SEP-0000-process.md
 drafts/intent-first-signature.md
-seps/SEP-0001-short-name.md
+seps/SEP-XXXX-short-name.md
 templates/standards-track.md
 templates/process.md
 templates/informational.md
