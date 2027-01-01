@@ -17,6 +17,24 @@
       "superseded_by": null
     },
     {
+      "path": "drafts/declaration-sources.md",
+      "sep": null,
+      "title": "Draft SEP: Declaration Sources and Assumption Tracking",
+      "status": "Draft",
+      "type": "Standards Track",
+      "authors": [
+        "Zhan Rongrui",
+        "Codex"
+      ],
+      "created": "2026-11-28",
+      "requires": [
+        0
+      ],
+      "discussion": "chatgpt-conversation://6b06448c-5cc0-83ea-9da3-46c52d5eea42",
+      "pr": null,
+      "superseded_by": null
+    },
+    {
       "path": "drafts/record-refinement.md",
       "sep": null,
       "title": "Draft SEP: Record Refinement and Field Projection",

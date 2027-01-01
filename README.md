@@ -12,6 +12,7 @@ Spore for automation, formal mathematics and native applications.
 ## SEP status
 
 - **Accepted** — [SEP-0000, Spore Enhancement Proposal Process](seps/SEP-0000-process.md)
+- **Draft** — [Declaration Sources and Assumption Tracking](drafts/declaration-sources.md)
 - **Draft** — [Record Refinement and Field Projection](drafts/record-refinement.md)
 - **Draft** — [Script Mode & Inline Script Metadata](drafts/script-mode.md)
 
