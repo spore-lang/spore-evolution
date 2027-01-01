@@ -9,6 +9,8 @@ Spore for automation, formal mathematics and native applications.
 - Consult the [language specification](https://github.com/spore-lang/spore-spec) for language rules and conformance cases.
 - See the [compiler repository](https://github.com/spore-lang/spore) for installation, supported features and examples.
 
+The current Spec relation target uses `impl A <: B;` and checked completion bodies. See the [2026-11-15 synchronization note](docs/decisions/2026-11-15-impl-relations.md) for ownership requirements and implementation boundaries; historical SEP status is unchanged.
+
 ## SEP status
 
 - **Accepted** — [SEP-0000, Spore Enhancement Proposal Process](seps/SEP-0000-process.md)
