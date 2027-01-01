@@ -318,7 +318,7 @@ Input-only wrappers lose implicit calls. A second non-erased independent field r
 
 ## Prior art
 
-[SEP-0001](../seps/SEP-0001-core-syntax.md) owns the existing surface grammar, including postfix `when`. [SEP-0002 §4.11](../seps/SEP-0002-type-system.md#411-refinement-types--future-vision) describes decidable predicates and interval propagation. This draft instead explains introduction through dependent record fields and local evidence in the next edition. It does not amend either numbered document or assume an interval solver.
+The former [SEP-0001](https://github.com/spore-lang/spore-evolution/blob/d06c356942219bc869e4f65d0ab2954ad8f3cc4c/seps/SEP-0001-core-syntax.md) described postfix `when`. [SEP-0002 §4.11](https://github.com/spore-lang/spore-evolution/blob/d06c356942219bc869e4f65d0ab2954ad8f3cc4c/seps/SEP-0002-type-system.md#411-refinement-types--future-vision) explored decidable predicates and interval propagation. This draft uses dependent record fields and local evidence to introduce refinements without an interval solver.
 
 The prototype already exercises [projection paths and generic bounds](https://github.com/spore-lang/spore/blob/221c4dc12dc9889a4cb62b3fe693f02b5c4b63bd/crates/sporec-driver/tests/next/views.rs#L244-L321) and [evidence for saved subjects](https://github.com/spore-lang/spore/blob/221c4dc12dc9889a4cb62b3fe693f02b5c4b63bd/crates/sporec-driver/tests/next/evidence.rs#L18-L101). Those behaviors can be tested independently of `refines`.
 

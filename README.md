@@ -1,59 +1,23 @@
 # spore-evolution
 
-Proposal portal for the Spore programming project.
+This repository records Spore Enhancement Proposals (SEPs) and the decisions
+made about them. The [Spore roadmap](ROADMAP.md) covers the proof kernel,
+developer tools and compiler self-hosting. It also describes how to assess
+Spore for automation, formal mathematics and native applications.
 
-This repository is the long-lived home for Spore Enhancement Proposals (SEPs):
-process decisions, language design records, tooling protocols, package-system
-design, and other cross-cutting changes that affect Spore as a whole.
-
-## Read this first
-
-The SEPs in this repository are design records. They are not, by themselves, the
-current implementation truth, a compatibility guarantee, or a public release
-contract for Spore.
-
-For current release behavior, installation guidance, supported syntax, and
-implementation status, start with the implementation repository:
-`spore/README.md` and `spore/docs/DESIGN.md`.
-
-This repository is authoritative for proposal history and accepted design
-direction. During the bootstrap phase, Draft SEPs may still include target
-behavior, future protocol shapes, or examples that are ahead of the compiler.
-
-**Current surface typing baseline:** default unsuffixed literals are **`I64`**
-for integers and **`F64`** for floats; UTF-8 text is **`Str`**; there is no
-`Char` type. SEP-0002 owns the full type-system rules and metavariables for
-other fixed widths.
+- Read the [design vision](VISION.md) for the project's original goals.
+- Consult the [language specification](https://github.com/spore-lang/spore-spec) for language rules and conformance cases.
+- See the [compiler repository](https://github.com/spore-lang/spore) for installation, supported features and examples.
 
 ## SEP status
 
-| SEP | Title | Status | Role |
-|---|---|---|---|
-| [SEP-0000](seps/SEP-0000-process.md) | Spore Enhancement Proposal Process | Accepted | Repository process and lifecycle |
-| [SEP-0001](seps/SEP-0001-core-syntax.md) | Core Syntax & Signatures | Accepted | Root surface grammar and signature layout |
-| [SEP-0002](seps/SEP-0002-type-system.md) | Type System | Draft | Type semantics and checking |
-| [SEP-0003](seps/SEP-0003-effect-system.md) | Effect System | Draft | Effect algebra, handlers, and diagnostics |
-| [SEP-0004](seps/SEP-0004-cost-analysis.md) | Cost Analysis & Decidability | Draft | Four-slot cost model and verification |
-| [SEP-0005](seps/SEP-0005-hole-system.md) | Hole System & Agent Protocol | Draft | Typed holes and agent-facing reports |
-| [SEP-0006](seps/SEP-0006-compiler-architecture.md) | Compiler Architecture | Draft | Compiler pipeline and diagnostics |
-| [SEP-0007](seps/SEP-0007-concurrency-model.md) | Concurrency Model | Draft | Structured concurrency semantics |
-| [SEP-0008](seps/SEP-0008-module-package-system.md) | Module & Package System | Draft | Modules, manifests, platforms, and packages |
-| [SEP-0009](seps/SEP-0009-standard-library.md) | Standard Library Surface | Draft | Prelude, core modules, and platform libraries |
+- **Accepted** — [SEP-0000, Spore Enhancement Proposal Process](seps/SEP-0000-process.md)
+- **Draft** — [Record Refinement and Field Projection](drafts/record-refinement.md)
+- **Draft** — [Script Mode & Inline Script Metadata](drafts/script-mode.md)
 
-The generated machine-readable index is [`seps-index.json`](seps-index.json).
-
-## Reading path
-
-Read [VISION.md](VISION.md) first for the design philosophy. Then use SEPs in
-dependency order:
-
-1. [SEP-0000](seps/SEP-0000-process.md) for how decisions are made.
-2. [SEP-0001](seps/SEP-0001-core-syntax.md) for accepted syntax forms.
-3. [SEP-0002](seps/SEP-0002-type-system.md) through [SEP-0004](seps/SEP-0004-cost-analysis.md) for core static semantics.
-4. [SEP-0005](seps/SEP-0005-hole-system.md) and [SEP-0006](seps/SEP-0006-compiler-architecture.md) for tool and compiler surfaces.
-5. [SEP-0007](seps/SEP-0007-concurrency-model.md) through [SEP-0009](seps/SEP-0009-standard-library.md) for larger system layers.
-
-Use [GLOSSARY.md](GLOSSARY.md) when checking cross-SEP terminology.
+The [proposal index](seps-index.json) includes both numbered SEPs and
+unnumbered drafts. Acceptance records a design decision. Implementation
+and release can follow later.
 
 ## Repository layout
 
@@ -70,13 +34,8 @@ For agent-assisted SEP drafting, revision, or review, use the repository
 It applies the existing process and local checks; no global skill installation
 is required.
 
-**SEP** stands for **Spore Enhancement Proposal**. An SEP records changes to
-Spore semantics, standard-library surface, tooling protocols, cross-cutting
-system design, or the project process itself.
-
-For the decision threshold, lifecycle, and authoring rules, see
-[SEP-0000](seps/SEP-0000-process.md). New proposals should start from the
-matching template:
+Read [SEP-0000](seps/SEP-0000-process.md) and the [process glossary](GLOSSARY.md)
+before choosing a template for a new proposal.
 
 - [Standards Track](templates/standards-track.md)
 - [Process](templates/process.md)

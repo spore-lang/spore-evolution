@@ -6,10 +6,7 @@ type: Standards Track
 authors:
   - Zhan Rongrui
 created: 2026-04-12
-requires:
-  - 1
-  - 6
-  - 8
+requires: []
 discussion: "https://github.com/spore-lang/spore-evolution/discussions"
 pr: null
 superseded_by: null

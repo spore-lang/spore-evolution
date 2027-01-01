@@ -1,0 +1,18 @@
+[tools]
+lychee = "0.24.2"
+prek = "0.6.1"
+uv = "0.13.15"
+vale = "3.25.1"
+
+[tasks.setup]
+alias = "install"
+description = "Install locked tools and configure Git hooks"
+run = 'if [ "${CI:-}" != "true" ]; then prek install --prepare-hooks; fi'
+
+[tasks.check]
+description = "Run read-only static analysis and repository hooks"
+run = [
+  "mise tasks validate",
+  "prek validate-config prek.toml",
+  "prek run --all-files",
+]

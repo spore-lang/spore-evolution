@@ -5,3 +5,6 @@ __pycache__/
 .cursor/
 .vscode/
 .idea/
+
+# Local agent runtime state (keep .agents/skills/ versioned)
+/.agents/worktrees/
