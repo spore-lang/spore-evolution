@@ -13,7 +13,7 @@
 Across `spore`, `spore-spec`, `spore-evolution`, and `spore-lang.dev`, use the following bilingual pairs consistently:
 
 - Render `dependently typed` (no hyphen) as **依值类型** in Chinese prose (**依值类型语言**, **依值函数**, **依值对**), keeping **依赖** exclusively for package/dependency graphs, verb dependencies on values/terms, and cubical dependent composition (`依赖合成`) or dependent paths (`依赖路径`).
-- Translate `axiom` declarations as **公设** (reserving `公理` only for standard mathematical axioms), `Provider` as **提供者**, `refinement type` as **精化类型**, `reduction` as **归约**, `HostHandle` `generation` as **代次**, and `@{}` holes as **显式洞** or **类型洞** (distinct from `_` **推断占位符**).
+- Translate `axiom` declarations as **公理** (avoiding `公设`), `Provider` as **提供者**, `refinement type` as **精化类型**, `reduction` as **归约**, `HostHandle` `generation` as **代次**, and `@{}` holes as **显式洞** or **类型洞** (distinct from `_` **推断占位符**).
 
 ### Type theory, universes, and equality
 
@@ -64,7 +64,7 @@ Across `spore`, `spore-spec`, `spore-evolution`, and `spore-lang.dev`, use the f
 | typed hole / explicit hole | `@{}` | 类型洞 / 显式洞 | Retains open obligation for humans and Agents |
 | inference placeholder | `_` | 推断占位符 / 匿名模式 | Unification/synthesis request; distinct from `@{}` |
 | erasure / erased parameter | `erased` | 擦除 / 擦除形参 | Checked before runtime removal; order preserved |
-| axiom | `axiom` | 公设 | Pure logical assumption; unusable at runtime |
+| axiom | `axiom` | 公理 | Pure logical assumption; unusable at runtime |
 | primitive | `primitive` | 原语 | Registered core library or kernel construct |
 
 ### Modules, visibility, and unfolding
